@@ -1,0 +1,14 @@
+# App Bazaar Studio — https://appbazaarstudio.com
+User-agent: *
+Allow: /
+
+# Private admin CMS
+Disallow: /admin/
+
+# Internal design docs (not public marketing content)
+Disallow: /docs/
+
+# Large binary downloads — discover via product pages instead
+Disallow: /downloads/
+
+Sitemap: https://appbazaarstudio.com/sitemap.xml

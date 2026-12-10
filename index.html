@@ -1,20 +1,53 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="App Bazaar Studio — an independent software studio building focused mobile and desktop products for business, productivity, and everyday life." />
+  <meta name="description" content="App Bazaar Studio — independent software studio building focused Android, Windows, and web products for business, productivity, and everyday life." />
+  <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#080B14" />
-  <title>App Bazaar Studio</title>
+  <title>App Bazaar Studio | Mobile &amp; Desktop Software</title>
   <link rel="canonical" href="https://appbazaarstudio.com/" />
-  <meta property="og:title" content="App Bazaar Studio" />
-  <meta property="og:description" content="Independent software studio building focused mobile and desktop products." />
+  <link rel="icon" href="assets/products/asan-karobar-icon.png" type="image/png" />
+  <meta property="og:site_name" content="App Bazaar Studio" />
+  <meta property="og:title" content="App Bazaar Studio | Mobile &amp; Desktop Software" />
+  <meta property="og:description" content="Independent software studio building focused mobile and desktop products for business and everyday life." />
   <meta property="og:url" content="https://appbazaarstudio.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://appbazaarstudio.com/assets/studio/founder-mountain.jpg" />
+  <meta property="og:image:alt" content="App Bazaar Studio founder overlooking mountain landscape at dusk" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="App Bazaar Studio | Mobile &amp; Desktop Software" />
+  <meta name="twitter:description" content="Independent software studio building focused mobile and desktop products." />
+  <meta name="twitter:image" content="https://appbazaarstudio.com/assets/studio/founder-mountain.jpg" />
+  <link rel="preload" as="image" href="assets/studio/founder-mountain.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=phase3" />
+  <link rel="stylesheet" href="styles.css?v=seo1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://appbazaarstudio.com/#organization",
+        "name": "App Bazaar Studio",
+        "url": "https://appbazaarstudio.com/",
+        "email": "asankarobar.officials@gmail.com",
+        "description": "Independent software studio building focused mobile and desktop products."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://appbazaarstudio.com/#website",
+        "name": "App Bazaar Studio",
+        "url": "https://appbazaarstudio.com/",
+        "publisher": { "@id": "https://appbazaarstudio.com/#organization" },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -28,7 +61,7 @@
       <nav class="nav-desktop" aria-label="Primary">
         <a href="#top">Home</a>
         <a href="#projects">Products</a>
-        <a href="#services">Services</a>
+        <a href="services/index.html">Services</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -47,7 +80,7 @@
     </div>
     <a href="#top" data-close>Home</a>
     <a href="#projects" data-close>Products</a>
-    <a href="#services" data-close>Services</a>
+    <a href="services/index.html" data-close>Services</a>
     <a href="about.html" data-close>About</a>
     <a href="contact.html" data-close>Contact</a>
     <a href="privacy-policy.html" data-close>Privacy</a>
@@ -83,6 +116,8 @@
                 width="1024"
                 height="576"
                 alt="App Bazaar Studio founder overlooking mountain landscape at dusk"
+                fetchpriority="high"
+                decoding="async"
               />
               <span class="hero-portrait-fade" aria-hidden="true"></span>
             </div>
@@ -167,39 +202,39 @@
         <div class="section-head reveal">
           <p class="section-kicker">Services</p>
           <h2 class="section-title">What we build</h2>
-          <p class="section-lead">End-to-end product work across mobile, desktop, web, and design.</p>
+          <p class="section-lead">End-to-end product work across mobile, desktop, web, and design. <a href="services/index.html">View all services →</a></p>
         </div>
         <div class="services-grid reveal">
-          <article class="service-card">
+          <a class="service-card" href="services/mobile-app-development.html">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-            <h4>Android development</h4>
-            <p>Native-quality Android apps with reliable distribution builds.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4"/></svg></div>
-            <h4>iOS development</h4>
-            <p>iOS product engineering when your roadmap needs Apple platforms.</p>
-          </article>
-          <article class="service-card">
+            <h3>Mobile app development</h3>
+            <p>Android, Flutter/cross-platform, and iOS when your roadmap needs Apple platforms.</p>
+          </a>
+          <a class="service-card" href="services/web-development.html">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
-            <h4>Web development</h4>
+            <h3>Web development</h3>
             <p>Fast marketing and product sites with clean static delivery.</p>
-          </article>
-          <article class="service-card">
+          </a>
+          <a class="service-card" href="services/desktop-software-development.html">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/></svg></div>
-            <h4>Desktop development</h4>
+            <h3>Desktop development</h3>
             <p>Windows desktop apps that ship beside your mobile suite.</p>
-          </article>
-          <article class="service-card">
+          </a>
+          <a class="service-card" href="services/ui-ux-design.html">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16l6-6 4 4 6-6"/><path d="M14 8h6v6"/></svg></div>
-            <h4>UI/UX design</h4>
+            <h3>UI/UX design</h3>
             <p>Clarity-first interfaces for business and everyday tools.</p>
-          </article>
-          <article class="service-card">
+          </a>
+          <a class="service-card" href="services/backend-api-firebase-development.html">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 7h6v3h-6zM14 14h6v3h-6zM4 16h6v3H4z"/></svg></div>
-            <h4>Backend and API development</h4>
+            <h3>Backend and API development</h3>
             <p>Auth, sync, and APIs that keep products offline-friendly and secure.</p>
-          </article>
+          </a>
+          <a class="service-card" href="services/business-automation-custom-software.html">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V5h8v2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></div>
+            <h3>Business software</h3>
+            <p>Custom billing, inventory, and workflow tools for shops and SMBs.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -212,7 +247,7 @@
         </div>
         <div class="tech-groups reveal">
           <div class="tech-group">
-            <h4>Mobile &amp; desktop</h4>
+            <h3>Mobile &amp; desktop</h3>
             <div class="tech-logo-row">
               <span class="tech-logo">Flutter</span>
               <span class="tech-logo">Dart</span>
@@ -221,7 +256,7 @@
             </div>
           </div>
           <div class="tech-group">
-            <h4>Cloud &amp; data</h4>
+            <h3>Cloud &amp; data</h3>
             <div class="tech-logo-row">
               <span class="tech-logo">Firebase Auth</span>
               <span class="tech-logo">Cloud Firestore</span>
@@ -229,7 +264,7 @@
             </div>
           </div>
           <div class="tech-group">
-            <h4>Web</h4>
+            <h3>Web</h3>
             <div class="tech-logo-row">
               <span class="tech-logo">HTML</span>
               <span class="tech-logo">CSS</span>
@@ -238,7 +273,7 @@
             </div>
           </div>
           <div class="tech-group">
-            <h4>Practice</h4>
+            <h3>Practice</h3>
             <div class="tech-logo-row">
               <span class="tech-logo">Offline-first</span>
               <span class="tech-logo">Privacy-minded</span>
@@ -255,12 +290,12 @@
           <h2 class="section-title">How we work</h2>
         </div>
         <div class="process-rail reveal">
-          <article class="process-step"><div class="process-num">01</div><h4>Discovery</h4><p>Goals, users, and constraints.</p></article>
-          <article class="process-step"><div class="process-num">02</div><h4>UI/UX</h4><p>Structure, flows, and visual system.</p></article>
-          <article class="process-step"><div class="process-num">03</div><h4>Development</h4><p>Cross-platform implementation.</p></article>
-          <article class="process-step"><div class="process-num">04</div><h4>Testing</h4><p>Quality checks before release.</p></article>
-          <article class="process-step"><div class="process-num">05</div><h4>Deployment</h4><p>Stores, installers, and hosting.</p></article>
-          <article class="process-step"><div class="process-num">06</div><h4>Maintenance</h4><p>Updates and ongoing care.</p></article>
+          <article class="process-step"><div class="process-num">01</div><h3>Discovery</h3><p>Goals, users, and constraints.</p></article>
+          <article class="process-step"><div class="process-num">02</div><h3>UI/UX</h3><p>Structure, flows, and visual system.</p></article>
+          <article class="process-step"><div class="process-num">03</div><h3>Development</h3><p>Cross-platform implementation.</p></article>
+          <article class="process-step"><div class="process-num">04</div><h3>Testing</h3><p>Quality checks before release.</p></article>
+          <article class="process-step"><div class="process-num">05</div><h3>Deployment</h3><p>Stores, installers, and hosting.</p></article>
+          <article class="process-step"><div class="process-num">06</div><h3>Maintenance</h3><p>Updates and ongoing care.</p></article>
         </div>
       </div>
     </section>
@@ -295,9 +330,9 @@
           <a class="btn btn-secondary" href="about.html" style="margin-left:0.5rem;">About the studio</a>
         </div>
         <div class="pillars reveal">
-          <article class="pillar"><h4>Precision</h4><p>Interfaces refined for clarity and speed — from ledgers to daily tools.</p></article>
-          <article class="pillar"><h4>Platform</h4><p>Mobile and desktop as one coherent product family.</p></article>
-          <article class="pillar"><h4>Privacy</h4><p>Transparent policies. Official contact only through our channel.</p></article>
+          <article class="pillar"><h3>Precision</h3><p>Interfaces refined for clarity and speed — from ledgers to daily tools.</p></article>
+          <article class="pillar"><h3>Platform</h3><p>Mobile and desktop as one coherent product family.</p></article>
+          <article class="pillar"><h3>Privacy</h3><p>Transparent policies. Official contact only through our channel.</p></article>
         </div>
       </div>
     </section>
@@ -402,7 +437,7 @@
           <h4>Navigate</h4>
           <a href="#top">Home</a>
           <a href="#projects">Products</a>
-          <a href="#services">Services</a>
+          <a href="services/index.html">Services</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         </div>
@@ -413,10 +448,11 @@
         </div>
         <div class="footer-col">
           <h4>Services</h4>
-          <a href="#services">Android</a>
-          <a href="#services">Desktop</a>
-          <a href="#services">Web</a>
-          <a href="#services">UI/UX</a>
+          <a href="services/mobile-app-development.html">Mobile</a>
+          <a href="services/desktop-software-development.html">Desktop</a>
+          <a href="services/web-development.html">Web</a>
+          <a href="services/business-automation-custom-software.html">Business software</a>
+          <a href="services/index.html">All services</a>
           <a href="privacy-policy.html">Privacy</a>
           <a href="terms.html">Terms</a>
         </div>
