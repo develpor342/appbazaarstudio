@@ -802,7 +802,7 @@ footer {
 .case-actions .btn { min-height: 42px; }
 
 .service-card {
-  display: flex; flex-direction: column; gap: 0.65rem; min-height: 160px;
+  display: flex; flex-direction: column; gap: 0.65rem; min-height: 148px;
   box-shadow: var(--shadow-md);
 }
 .service-icon {
