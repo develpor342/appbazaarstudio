@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=brand2" />
+  <link rel="stylesheet" href="styles.css?v=adsense1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -168,7 +168,47 @@
           <p class="section-lead">Case-study style showcases for live releases — downloads stay on each product page.</p>
         </div>
         <div class="featured-grid reveal" id="featured-grid">
-          <!-- Rendered from data/projects.json -->
+          <!-- Static fallback for crawlers / no-JS; site.js refreshes from data/projects.json when available -->
+          <article class="case-card">
+            <div class="case-media">
+              <img class="shot" src="assets/products/asan-karobar-desktop.webp" width="800" height="450" alt="Asan Karobar desktop application screenshot" loading="lazy" decoding="async" />
+            </div>
+            <div class="case-body">
+              <div class="case-top">
+                <img class="case-icon" src="assets/products/asan-karobar-icon.png" width="48" height="48" alt="Asan Karobar icon" />
+                <div><span class="tag">Business</span><span class="tag tag-featured">Featured</span></div>
+              </div>
+              <h3>Asan Karobar</h3>
+              <p>Billing, parties, inventory, and books for small commerce — mobile and desktop.</p>
+              <div style="margin-top:0.75rem;"><span class="chip">Android</span><span class="chip">Windows</span></div>
+              <p class="meta" style="margin-top:0.5rem;">Status: Shipped</p>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="asankarobar.html">View Project</a>
+                <a class="btn btn-secondary" href="downloads/asan-karobar-1.0.23.apk?v=1023" download>Download APK v1.0.23</a>
+                <a class="btn btn-secondary" href="downloads/AsanKarobar_Windows_1.0.6.zip" download>Windows ZIP</a>
+              </div>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-media">
+              <img class="shot shot-phone" src="assets/products/deen360/deen360-home.jpg" width="390" height="844" alt="Deen360 home screen screenshot" loading="lazy" decoding="async" />
+            </div>
+            <div class="case-body">
+              <div class="case-top">
+                <img class="case-icon" src="assets/products/deen360/deen360-icon.jpg" width="48" height="48" alt="Deen360 icon" />
+                <div><span class="tag">Lifestyle</span><span class="tag tag-featured">Featured</span></div>
+              </div>
+              <h3>Deen360</h3>
+              <p>A calm Islamic companion for prayer, Quran, and daily practice.</p>
+              <div style="margin-top:0.75rem;"><span class="chip">Android</span></div>
+              <p class="meta" style="margin-top:0.5rem;">Status: Shipped</p>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="deen360.html">View Project</a>
+                <span class="btn btn-secondary btn-coming-soon" aria-disabled="true" title="Coming soon">Android APK · Coming Soon</span>
+                <span class="btn btn-secondary btn-coming-soon" aria-disabled="true" title="Coming soon">Play Store · Coming Soon</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -178,7 +218,7 @@
         <div class="section-head reveal">
           <p class="section-kicker">Portfolio</p>
           <h2 class="section-title">All projects</h2>
-          <p class="section-lead">Filter by category or platform. Search titles and descriptions.</p>
+          <p class="section-lead">Filter by category or platform. Search titles and descriptions. Genuine studio products only — no fabricated client case studies.</p>
         </div>
         <div class="filters reveal" role="group" aria-label="Project filters">
           <button type="button" class="filter-chip active" data-filter-category="all">All</button>
@@ -193,9 +233,48 @@
         </div>
         <p id="filter-live" aria-live="polite"></p>
         <div class="projects-grid reveal" id="projects-grid">
-          <!-- Rendered from data/projects.json -->
+          <a class="project-card" href="asankarobar.html" data-project data-category="business" data-platforms="android windows" data-search="asan karobar billing parties inventory books commerce mobile desktop business">
+            <div class="project-card-media">
+              <img src="assets/products/asan-karobar-desktop.webp" width="800" height="450" alt="Asan Karobar desktop application screenshot" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-card-body">
+              <img class="case-icon" src="assets/products/asan-karobar-icon.png" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <span class="tag">Business</span><span class="tag tag-featured">Featured</span>
+              <h3>Asan Karobar</h3>
+              <p>Billing, parties, inventory, and books for small commerce — mobile and desktop.</p>
+              <div style="margin-top:0.75rem;"><span class="chip">Android</span><span class="chip">Windows</span></div>
+              <p class="meta" style="margin-top:0.5rem;">Status: Shipped</p>
+              <span class="card-go">View Project →</span>
+            </div>
+          </a>
+          <a class="project-card" href="deen360.html" data-project data-category="lifestyle" data-platforms="android" data-search="deen360 islamic prayer quran duas hadith lifestyle companion">
+            <div class="project-card-media">
+              <img src="assets/products/deen360/deen360-home.jpg" width="390" height="844" alt="Deen360 home screen screenshot" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-card-body">
+              <img class="case-icon" src="assets/products/deen360/deen360-icon.jpg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <span class="tag">Lifestyle</span><span class="tag tag-featured">Featured</span>
+              <h3>Deen360</h3>
+              <p>A calm Islamic companion for prayer, Quran, and daily practice.</p>
+              <div style="margin-top:0.75rem;"><span class="chip">Android</span></div>
+              <p class="meta" style="margin-top:0.5rem;">Status: Shipped</p>
+              <span class="card-go">View Project →</span>
+            </div>
+          </a>
+          <div class="project-card is-soon" data-project aria-disabled="true" data-category="upcoming" data-platforms="" data-search="future release upcoming soon">
+            <div class="project-card-body">
+              <span class="tag">Upcoming</span>
+              <h3>Future release</h3>
+              <p>Next studio product — details soon.</p>
+              <p class="meta" style="margin-top:0.5rem;">Status: Upcoming</p>
+              <span class="card-go">Soon</span>
+            </div>
+          </div>
         </div>
-        <div class="empty-state" id="projects-empty">No projects match. Clear filters.</div>
+        <div class="empty-state" id="projects-empty" hidden>No projects match these filters. Use Clear filters, or open <a href="asankarobar.html">Asan Karobar</a> and <a href="deen360.html">Deen360</a> directly.</div>
+        <noscript>
+          <p class="section-lead" style="margin-top:1rem;">JavaScript is off — portfolio cards above still list our shipped products.</p>
+        </noscript>
       </div>
     </section>
 
@@ -485,6 +564,6 @@
 
   <script src="data/site-config.js?v=phase3"></script>
   <script src="data/firebase-public.js?v=admin1"></script>
-  <script src="site.js?v=admin1"></script>
+  <script src="site.js?v=adsense1"></script>
 </body>
 </html>

@@ -132,6 +132,13 @@
     }).join('');
   }
 
+  function statusLabel(status) {
+    if (status === 'shipped') return 'Shipped';
+    if (status === 'upcoming') return 'Upcoming';
+    if (!status) return '';
+    return String(status).charAt(0).toUpperCase() + String(status).slice(1);
+  }
+
   function renderFeaturedCard(p) {
     var media = '';
     if (p.cover) {
@@ -147,6 +154,7 @@
       : '<div class="case-icon-fallback" aria-hidden="true">' + escapeHtml((p.title || '?').slice(0, 4)) + '</div>';
     var chips = chipHtml(p.platforms);
     var actions = (p.actions || []).map(actionButton).join('\n            ');
+    var status = statusLabel(p.status);
     return '<article class="case-card">' +
       media +
       '<div class="case-body">' +
@@ -156,6 +164,7 @@
       '<h3>' + escapeHtml(p.title) + '</h3>' +
       '<p>' + escapeHtml(p.description || '') + '</p>' +
       (chips ? '<div style="margin-top:0.75rem;">' + chips + '</div>' : '') +
+      (status ? '<p class="meta" style="margin-top:0.5rem;">Status: ' + escapeHtml(status) + '</p>' : '') +
       '<div class="case-actions">' + actions + '</div>' +
       '</div></article>';
   }
@@ -169,6 +178,7 @@
         '<span class="tag">Upcoming</span>' +
         '<h3>' + escapeHtml(p.title || 'Future release') + '</h3>' +
         '<p>' + escapeHtml(p.description || 'Next studio product — details soon.') + '</p>' +
+        '<p class="meta" style="margin-top:0.5rem;">Status: Upcoming</p>' +
         '<span class="card-go">Soon</span>' +
         '</div></div>';
     }
@@ -177,17 +187,26 @@
       ? '<img class="case-icon" src="' + escapeHtml(p.icon) + '" width="40" height="40" alt="" loading="lazy" decoding="async" />'
       : '';
     var chips = chipHtml(p.platforms);
+    var media = p.cover
+      ? '<div class="project-card-media"><img src="' + escapeHtml(p.cover) + '"' +
+        (p.coverWidth ? ' width="' + p.coverWidth + '"' : '') +
+        (p.coverHeight ? ' height="' + p.coverHeight + '"' : '') +
+        ' alt="' + escapeHtml(p.coverAlt || p.title || '') + '" loading="lazy" decoding="async" /></div>'
+      : '';
+    var status = statusLabel(p.status);
     return '<a class="project-card" href="' + escapeHtml(p.href || '#') + '" data-project' +
       ' data-category="' + escapeHtml(p.category || '') + '"' +
       ' data-platforms="' + escapeHtml(platforms) + '"' +
       ' data-search="' + escapeHtml(p.search || '') + '">' +
+      media +
       '<div class="project-card-body">' +
       icon +
       tagHtml(p.tags) +
       '<h3>' + escapeHtml(p.title) + '</h3>' +
       '<p>' + escapeHtml(p.description || '') + '</p>' +
       (chips ? '<div style="margin-top:0.75rem;">' + chips + '</div>' : '') +
-      '<span class="card-go">View →</span>' +
+      (status ? '<p class="meta" style="margin-top:0.5rem;">Status: ' + escapeHtml(status) + '</p>' : '') +
+      '<span class="card-go">View Project →</span>' +
       '</div></a>';
   }
 
@@ -214,9 +233,14 @@
         card.hidden = !show;
         if (show) visible += 1;
       });
-      if (empty) empty.classList.toggle('show', visible === 0);
+      if (empty) {
+        var none = visible === 0;
+        empty.classList.toggle('show', none);
+        if (none) empty.removeAttribute('hidden');
+        else empty.setAttribute('hidden', '');
+      }
       if (clearBtn) clearBtn.classList.toggle('show', category !== 'all' || platform !== 'all' || !!q);
-      if (live) live.textContent = visible + ' projects shown';
+      if (live) live.textContent = visible + ' project' + (visible === 1 ? '' : 's') + ' shown';
     }
 
     document.querySelectorAll('[data-filter-category]').forEach(function (btn) {
@@ -265,9 +289,17 @@
     var featuredEl = document.getElementById('featured-grid');
     var gridEl = document.getElementById('projects-grid');
     list = list || [];
+    // Never wipe the static HTML fallback with an empty list (crawlers / fetch failures).
+    if (!list.length) {
+      if (gridEl) wireFilters(gridEl);
+      wireReveal();
+      revealInView();
+      return;
+    }
     if (featuredEl) {
-      featuredEl.innerHTML = list.filter(function (p) { return p.featured; })
+      var featuredHtml = list.filter(function (p) { return p.featured; })
         .map(renderFeaturedCard).join('');
+      if (featuredHtml) featuredEl.innerHTML = featuredHtml;
     }
     if (gridEl) {
       gridEl.innerHTML = list.map(renderProjectCard).join('');
@@ -355,7 +387,10 @@
       .then(applyProjectList)
       .catch(function (err) {
         console.error('Failed to load projects', err);
+        var grid = document.getElementById('projects-grid');
+        if (grid) wireFilters(grid);
         wireReveal();
+        revealInView();
       });
   }
 
