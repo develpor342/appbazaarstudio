@@ -545,8 +545,6 @@ function shell({ title, description, canonical, ogImage, ogType, jsonLd, depth, 
   <script type="application/ld+json">
 ${jsonLd}
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6028790632438494"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
